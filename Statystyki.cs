@@ -6,7 +6,14 @@ namespace LifeRPG
         public int Inteligencja { get; set; } = 1;
         public int Wiedza { get; set; } = 1;
         public int Dyscyplina { get; set; } = 1;
+        public int MaxHP=> 60+(Dyscyplina*6);
+        public int Obrona => Dyscyplina/3;
+        public int AtakBazowy => 5+(Sprawność*2)+(Wiedza/2);
+        public int SzansaNaKryt => Math.Min(40,Inteligencja);
+        public int SzansaNaUnik=> Math.Min(35,Wiedza);
 
+        public int PokonaniBossowie { get; set; } = 0;
+        
         public int Poziom {get; set;} = 1;
 
 

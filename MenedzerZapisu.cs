@@ -15,7 +15,8 @@ namespace LifeRPG
                     staty.Sprawność.ToString(),
                     staty.Inteligencja.ToString(),
                     staty.Wiedza.ToString(),
-                    staty.Dyscyplina.ToString()
+                    staty.Dyscyplina.ToString(),
+                    staty.PokonaniBossowie.ToString()
                 };
             File.WriteAllLines(ścieżkaPliku, linie);
                 Console.WriteLine("\n[System] Stan gry został pomyślnie zapisany!");
@@ -43,6 +44,12 @@ namespace LifeRPG
                     staty.Inteligencja = Convert.ToInt32(linie[1]);
                     staty.Wiedza = Convert.ToInt32(linie[2]);
                     staty.Dyscyplina = Convert.ToInt32(linie[3]);
+
+                    if (linie.Length >= 5 && int.TryParse(linie[4],out int bossowie) && bossowie >=0)
+                    {
+                        staty.PokonaniBossowie = bossowie;
+
+                    }
 
                     Console.WriteLine("\n[System] Wczytano zapis gry pomyślnie!");
                     return staty;

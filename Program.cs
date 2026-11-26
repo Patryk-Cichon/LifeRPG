@@ -29,11 +29,12 @@ namespace LifeRPG
                 Console.WriteLine("2. Nauka języka (Inteligencja)");
                 Console.WriteLine("3. Programowanie C# (Wiedza)");
                 Console.WriteLine("4. Porządki / Dyscyplina (Dyscyplina)");
-                Console.WriteLine("Sprawdzenie statystyk - Wciśnij 'S'");
+                Console.WriteLine("S -Sprawdzenie statystyk - Wciśnij");
                 Console.WriteLine("Z - Zapisz grę");
                 Console.WriteLine("Inny klawisz - Wyjście z gry");
+                Console.WriteLine("U - usuń postać i zapis");
                 Console.Write("\nTwój wybór: ");
-                int czas = 0;
+                int czas=0;
                 char x = Console.ReadKey().KeyChar;
                 Console.WriteLine(); // Przejście do nowej linii po wciśnięciu klawisza
 
@@ -46,9 +47,22 @@ namespace LifeRPG
                 }
                 if (x == '1' || x == '2' || x == '3' || x == '4')
                 {
-                Console.WriteLine("Jak długo wykonywałeś zadanie? (w minutach):");
-                string czasWykonania = Console.ReadLine();
-                czas = Convert.ToInt32(czasWykonania);
+            
+                bool poprawnyCzas= false;
+                    while (!poprawnyCzas)
+                    {
+                        Console.WriteLine("Jak długo wykonywałeś zadanie? (w minutach):");
+                        string czasWykonania = Console.ReadLine();
+
+                        if (int.TryParse(czasWykonania, out czas) && czas >= 0)
+                        {
+                            poprawnyCzas = true;
+                         }
+                        else
+                        {
+                        Console.WriteLine("Wpisz poprawną liczbę minut (np. 30).");
+                        }
+                    }
                 }
 
                 
