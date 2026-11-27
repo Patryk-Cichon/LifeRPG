@@ -7,25 +7,37 @@ namespace LifeRPG
     {
         public static void Wejdz(Statystyki staty)
         {
-        Boss StrażnikBramy=new Boss("Strażnik Bramy", 80, 12,2);
+        Boss aktualnyBoss;
+        int docelowyPostep;
 
-        if (staty.PokonaniBossowie >= 1)
+        if (staty.PokonaniBossowie == 0)
         {
-            Console.WriteLine("Strażnik Bramy jest już pokonany!");
+            aktualnyBoss = new Boss("Strażnik Bramy", 80, 12, 2);
+            docelowyPostep = 1;
+        }
+        else if (staty.PokonaniBossowie == 1)
+        {
+            aktualnyBoss = new Boss("Mroczny Zarządca", 120, 16, 4);
+            docelowyPostep = 2;
+        }
+        else
+        {
+            Console.WriteLine("\nWszyscy bossowie w tym lochu są już pokonani!");
+            Console.WriteLine("\nNaciśnij dowolny klawisz, aby kontynuować...");
+            Console.ReadKey();
+            Console.Clear();
             return;
         }
 
         int mojeHP = staty.MaxHP;
-        Console.WriteLine("Wchodzisz do lochu");
-
-
+        Console.WriteLine($"Wchodzisz do lochuPrzeciwnik: {aktualnyBoss.Nazwa} (HP: {aktualnyBoss.MaxHP}, Atak: {aktualnyBoss.Atak}, Pancerz: {aktualnyBoss.Pancerz})");
         Console.WriteLine("\nNaciśnij dowolny klawisz, aby kontynuować...");
         Console.ReadKey();
-        Console.Clear();
+    
 
-        while (mojeHP > 0 && StrażnikBramy.HP>0)
+        while (mojeHP > 0 && aktualnyBoss.HP>0)
             {
-                int obrazenia = Math.Max(1, staty.AtakBazowy-StrażnikBramy.Pancerz);
+                int obrazenia = Math.Max(1, staty.AtakBazowy-aktualnyBoss.Pancerz);
 
                 if (Random.Shared.Next(100) < staty.SzansaNaKryt)
                 {
@@ -36,8 +48,8 @@ namespace LifeRPG
                 {
                     Console.WriteLine($"Zadajesz {obrazenia} obrażeń.");
                 }
-                StrażnikBramy.HP -= obrazenia;
-                if (StrażnikBramy.HP <= 0) break;
+                aktualnyBoss.HP -= obrazenia;
+                if (aktualnyBoss.HP <= 0) break;
 
                 if (Random.Shared.Next(100) < staty.SzansaNaUnik)
                 {
@@ -45,7 +57,7 @@ namespace LifeRPG
                 }
                 else
                 {
-                    int ciosBossa = Math.Max(1, StrażnikBramy.Atak-staty.Obrona);
+                    int ciosBossa = Math.Max(1, aktualnyBoss.Atak-staty.Obrona);
                     mojeHP-= ciosBossa;
                     Console.WriteLine($"Strażnik Bramy zadaje ci {ciosBossa}. Twoje HP: {mojeHP}/{staty.MaxHP}");
                 }
@@ -54,19 +66,17 @@ namespace LifeRPG
         {
         staty.PokonaniBossowie = Math.Max(staty.PokonaniBossowie, 1);
         Console.ForegroundColor = ConsoleColor.Green;
-        Console.WriteLine("\nZWYCIĘSTWO! Pokonałeś Strażnika Bramy!");
+        Console.WriteLine($"\nZWYCIĘSTWO! Pokonałeś {aktualnyBoss.Nazwa}!");
         Console.ResetColor();
         }
         else
         {
         Console.ForegroundColor = ConsoleColor.Red;
-        Console.WriteLine("\nPORAŻKA! Strażnik Bramy Cię pokonał. Podbij statystyki i wróć!");
+        Console.WriteLine($"\nPORAŻKA! {aktualnyBoss.Nazwa} Cię pokonał. Podbij statystyki i wróć!");
         Console.ResetColor();
-        }
-        Console.WriteLine("\nNaciśnij dowolny klawisz, aby kontynuować...");
+    }
         Console.ReadKey();
         Console.Clear();
-
         }
 
     }
