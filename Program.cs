@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Security.Cryptography;
 
 
 namespace LifeRPG
@@ -29,6 +30,7 @@ namespace LifeRPG
                 Console.WriteLine("2. Nauka języka (Inteligencja)");
                 Console.WriteLine("3. Programowanie C# (Wiedza)");
                 Console.WriteLine("4. Porządki / Dyscyplina (Dyscyplina)");
+                Console.WriteLine("5. Wejdź do Lochu");
                 Console.WriteLine("S -Sprawdzenie statystyk - Wciśnij");
                 Console.WriteLine("Z - Zapisz grę");
                 Console.WriteLine("Inny klawisz - Wyjście z gry");
@@ -39,7 +41,7 @@ namespace LifeRPG
                 Console.WriteLine(); // Przejście do nowej linii po wciśnięciu klawisza
 
                 // Jeśli gracz wcisnął coś spoza zakresu 1-4, kończymy pętlę
-                if (x != '1' && x != '2' && x != '3' && x != '4' && x != 'S' && x != 's'&& x!='z'&& x!='Z'&& x != 'u' && x != 'U')
+                if (x != '1' && x != '2' && x != '3' && x != '4' && x != 'S' && x != 's'&& x!='z'&& x!='Z'&& x != 'u' && x != 'U' && x!= '5')
                 {
                     Console.WriteLine("\nKoniec sesji. Do zobaczenia!");
                     dziala = false;
@@ -123,8 +125,15 @@ namespace LifeRPG
                         {
                             Console.WriteLine("Anulowano usuwanie.");
                         }
-                        }
+                    }
                
+            
+                else if (x == '5')
+                {
+                   Lochy.Wejdz(statyGracza);
+                   MenedzerZapisu.Zapisz(statyGracza);
+
+                }
                 }
 
             statyGracza.Poziom = ((statyGracza.Sprawność + statyGracza.Dyscyplina+ statyGracza.Inteligencja + statyGracza.Wiedza)/100)+1;
