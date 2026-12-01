@@ -14,11 +14,18 @@ namespace LifeRPG
         {
             aktualnyBoss = new Boss("Strażnik Bramy", 80, 12, 2);
             docelowyPostep = 1;
+            Console.WriteLine("Stoisz przed Bramą. Przed nią stoi wielki człowiek. Bez chwili namysłu atakujesz go.");
         }
         else if (staty.PokonaniBossowie == 1)
         {
-            aktualnyBoss = new Boss("Mroczny Zarządca", 120, 16, 4);
+            aktualnyBoss = new Boss("Klucznik za Bramą", 120, 16, 4);
             docelowyPostep = 2;
+        }
+        else if (staty.PokonaniBossowie == 2)
+        {
+            aktualnyBoss = new Boss("Cień w tunelu",300,20,4);
+            docelowyPostep = 3;
+
         }
         else
         {
@@ -30,7 +37,7 @@ namespace LifeRPG
         }
 
         int mojeHP = staty.MaxHP;
-        Console.WriteLine($"Wchodzisz do lochuPrzeciwnik: {aktualnyBoss.Nazwa} (HP: {aktualnyBoss.MaxHP}, Atak: {aktualnyBoss.Atak}, Pancerz: {aktualnyBoss.Pancerz})");
+        Console.WriteLine($"Wchodzisz do lochu Przeciwnik: {aktualnyBoss.Nazwa} (HP: {aktualnyBoss.MaxHP}, Atak: {aktualnyBoss.Atak}, Pancerz: {aktualnyBoss.Pancerz})");
         Console.WriteLine("\nNaciśnij dowolny klawisz, aby kontynuować...");
         Console.ReadKey();
     
@@ -59,15 +66,16 @@ namespace LifeRPG
                 {
                     int ciosBossa = Math.Max(1, aktualnyBoss.Atak-staty.Obrona);
                     mojeHP-= ciosBossa;
-                    Console.WriteLine($"Strażnik Bramy zadaje ci {ciosBossa}. Twoje HP: {mojeHP}/{staty.MaxHP}");
+                    Console.WriteLine($"{aktualnyBoss.Nazwa} zadaje ci {ciosBossa}. Twoje HP: {mojeHP}/{staty.MaxHP}");
                 }
             }
         if (mojeHP > 0)
         {
-        staty.PokonaniBossowie = Math.Max(staty.PokonaniBossowie, 1);
+        staty.PokonaniBossowie = Math.Max(staty.PokonaniBossowie, docelowyPostep);
         Console.ForegroundColor = ConsoleColor.Green;
         Console.WriteLine($"\nZWYCIĘSTWO! Pokonałeś {aktualnyBoss.Nazwa}!");
         Console.ResetColor();
+        staty.PokonaniBossowie = Math.Max(staty.PokonaniBossowie, docelowyPostep);
         }
         else
         {

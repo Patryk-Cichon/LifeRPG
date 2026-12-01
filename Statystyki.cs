@@ -41,6 +41,7 @@ namespace LifeRPG
         Console.ForegroundColor = ConsoleColor.Green;
         Console.WriteLine($"  [DYS] Dyscyplina:   {Dyscyplina}  Godziny:{Dyscyplina/6} Minuty:{(Dyscyplina%6)*10}");
         Console.ForegroundColor = ConsoleColor.Cyan;
+        Console.WriteLine($"    Pokonani bossowie w lochu: {PokonaniBossowie}");
         Console.WriteLine("╚═══════════════════════════════════════════════╝");
         Console.ResetColor();
         }

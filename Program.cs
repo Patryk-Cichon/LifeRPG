@@ -41,7 +41,7 @@ namespace LifeRPG
                 Console.WriteLine(); // Przejście do nowej linii po wciśnięciu klawisza
 
                 // Jeśli gracz wcisnął coś spoza zakresu 1-4, kończymy pętlę
-                if (x != '1' && x != '2' && x != '3' && x != '4' && x != 'S' && x != 's'&& x!='z'&& x!='Z'&& x != 'u' && x != 'U' && x!= '5')
+                if (x != '1' && x != '2' && x != '3' && x != '4' && x != 'S' && x != 's'&& x!='z'&& x!='Z'&& x != 'u' && x != 'U' && x!= '5' && x!='B' && x!='b')
                 {
                     Console.WriteLine("\nKoniec sesji. Do zobaczenia!");
                     dziala = false;
@@ -134,6 +134,10 @@ namespace LifeRPG
                    MenedzerZapisu.Zapisz(statyGracza);
 
                 }
+                else if (x == 'B' || x == 'b')
+                {
+                    Lochy.Wejdz(statyGracza);
+                    MenedzerZapisu.Zapisz(statyGracza);
                 }
 
             statyGracza.Poziom = ((statyGracza.Sprawność + statyGracza.Dyscyplina+ statyGracza.Inteligencja + statyGracza.Wiedza)/100)+1;
@@ -143,8 +147,9 @@ namespace LifeRPG
 
                 Console.WriteLine("\nNaciśnij dowolny klawisz, aby kontynuować...");
                 Console.ReadKey();
-                Console.Clear(); // Czyszci ekran przed kolejną iteracją pętli
+                Console.Clear(); 
             }
         }
     }
+}
     
