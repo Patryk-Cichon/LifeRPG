@@ -27,6 +27,21 @@ namespace LifeRPG
             docelowyPostep = 3;
 
         }
+        else if (staty.PokonaniBossowie == 3)
+        {
+            aktualnyBoss = new Boss("Strażnik Skarbca", 500, 25, 6);
+            docelowyPostep = 4;
+        }
+        else if (staty.PokonaniBossowie == 4)
+        {
+            aktualnyBoss = new Boss("Władca Lochu", 800, 30, 8);
+            docelowyPostep = 5;
+        }
+        else if (staty.PokonaniBossowie == 5)
+        {
+            aktualnyBoss = new Boss("Ostateczny Władca", 1200, 40, 10);
+            docelowyPostep = 6;
+        }
         else
         {
             Console.WriteLine("\nWszyscy bossowie w tym lochu są już pokonani!");
