@@ -33,15 +33,17 @@ namespace LifeRPG
                 Console.WriteLine("5. Wejdź do Lochu");
                 Console.WriteLine("S -Sprawdzenie statystyk - Wciśnij");
                 Console.WriteLine("Z - Zapisz grę");
+                Console.WriteLine("D - Wyświetl dziennik aktywności");
                 Console.WriteLine("Inny klawisz - Wyjście z gry");
                 Console.WriteLine("U - usuń postać i zapis");
                 Console.Write("\nTwój wybór: ");
                 int czas=0;
                 char x = Console.ReadKey().KeyChar;
                 Console.WriteLine(); // Przejście do nowej linii po wciśnięciu klawisza
+                DziennikAktywnosci dziennik = new DziennikAktywnosci();
 
                 // Jeśli gracz wcisnął coś spoza zakresu 1-4, kończymy pętlę
-                if (x != '1' && x != '2' && x != '3' && x != '4' && x != 'S' && x != 's'&& x!='z'&& x!='Z'&& x != 'u' && x != 'U' && x!= '5' && x!='B' && x!='b')
+                if (x != '1' && x != '2' && x != '3' && x != '4' && x != 'S' && x != 's'&& x!='z'&& x!='Z'&& x != 'u' && x != 'U' && x!= '5' && x!='B' && x!='b' && x!='D' && x!='d')
                 {
                     Console.WriteLine("\nKoniec sesji. Do zobaczenia!");
                     dziala = false;
@@ -74,24 +76,29 @@ namespace LifeRPG
                     int przyrost = czas / 10;
                     statyGracza.Sprawność += przyrost;
                     Console.WriteLine($"[+] Sprawność wzrosła o {przyrost} punktów!");
+                    dziennik.ZapiszAktywnosc("Trening siłowy", czas);
+
                 }
                 else if (x == '2')
                 {
                     int przyrost = czas / 10;
                     statyGracza.Inteligencja += przyrost;
                     Console.WriteLine($"[+] Inteligencja wzrosła o {przyrost} punktów!");
+                    dziennik.ZapiszAktywnosc("Nauka Języków", czas);
                 }
                 else if (x == '3')
                 {
                     int przyrost = czas / 10;
                     statyGracza.Wiedza += przyrost;
                     Console.WriteLine($"[+] Wiedza wzrosła o {przyrost} punktów!");
+                    dziennik.ZapiszAktywnosc("Programowanie", czas);
                 }
                 else if (x == '4')
                 {
                     int przyrost = czas / 10;
                     statyGracza.Dyscyplina += przyrost;
                     Console.WriteLine($"[+] Dyscyplina wzrosła o {przyrost} punktów!");
+                    dziennik.ZapiszAktywnosc("Porządki", czas);
                 }
                 else if (x == 'S' || x == 's')
                 {
@@ -134,11 +141,14 @@ namespace LifeRPG
                    MenedzerZapisu.Zapisz(statyGracza);
 
                 }
-                else if (x == 'B' || x == 'b')
+                else if (x == 'd' || x == 'D')
                 {
-                    Lochy.Wejdz(statyGracza);
-                    MenedzerZapisu.Zapisz(statyGracza);
+                    
+                    dziennik.WyswietlDziennik();
+                    Console.WriteLine("\nNaciśnij dowolny klawisz, aby wrócić do menu...");
+                    Console.ReadKey();
                 }
+            
 
             statyGracza.Poziom = ((statyGracza.Sprawność + statyGracza.Dyscyplina+ statyGracza.Inteligencja + statyGracza.Wiedza)/100)+1;
 
