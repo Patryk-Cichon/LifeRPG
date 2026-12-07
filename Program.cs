@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Security.Cryptography;
+using System.IO;
+
 
 
 namespace LifeRPG
@@ -14,6 +16,14 @@ namespace LifeRPG
             Console.WriteLine($"\nWitaj w świecie LifeRPG, {name}!\n");
 
             Statystyki statyGracza = MenedzerZapisu.Wczytaj();
+            List<Aktywnosc> aktywnosci = new List<Aktywnosc>
+            {
+                new Aktywnosc('1', "Trening siłowy", "Sprawność"),
+                new Aktywnosc('2', "Nauka języka", "Inteligencja"),
+                new Aktywnosc('3', "Programowanie C#", "Wiedza"),
+                new Aktywnosc('4', "Porządki / Dyscyplina", "Dyscyplina"),
+                new Aktywnosc('5', "Bieganie", "Sprawność")
+            };
 
 
             bool dziala = true;
@@ -26,11 +36,12 @@ namespace LifeRPG
                 Console.WriteLine("==============================\n");
 
                 Console.WriteLine("Wybierz zadanie do wykonania:");
-                Console.WriteLine("1. Trening siłowy (Sprawność)");
-                Console.WriteLine("2. Nauka języka (Inteligencja)");
-                Console.WriteLine("3. Programowanie C# (Wiedza)");
-                Console.WriteLine("4. Porządki / Dyscyplina (Dyscyplina)");
-                Console.WriteLine("5. Wejdź do Lochu");
+                Console.WriteLine("Wybierz zadanie do wykonania:");
+                foreach (Aktywnosc a in aktywnosci)
+                {
+                    Console.WriteLine($"{a.Klawisz}. {a.Nazwa} ({a.NazwaStatystyki})");
+                }
+                Console.WriteLine("L - Wejdź do Lochu");
                 Console.WriteLine("S -Sprawdzenie statystyk - Wciśnij");
                 Console.WriteLine("Z - Zapisz grę");
                 Console.WriteLine("D - Wyświetl dziennik aktywności");
@@ -42,64 +53,31 @@ namespace LifeRPG
                 Console.WriteLine(); // Przejście do nowej linii po wciśnięciu klawisza
                 DziennikAktywnosci dziennik = new DziennikAktywnosci();
 
-                // Jeśli gracz wcisnął coś spoza zakresu 1-4, kończymy pętlę
-                if (x != '1' && x != '2' && x != '3' && x != '4' && x != 'S' && x != 's'&& x!='z'&& x!='Z'&& x != 'u' && x != 'U' && x!= '5' && x!='B' && x!='b' && x!='D' && x!='d')
-                {
-                    Console.WriteLine("\nKoniec sesji. Do zobaczenia!");
-                    dziala = false;
-                    break;
-                }
-                if (x == '1' || x == '2' || x == '3' || x == '4')
-                {
-            
-                bool poprawnyCzas= false;
-                    while (!poprawnyCzas)
-                    {
-                        Console.WriteLine("Jak długo wykonywałeś zadanie? (w minutach):");
-                        string czasWykonania = Console.ReadLine();
+                Aktywnosc? wybranaAktywnosc = aktywnosci.Find(a => a.Klawisz == x);
 
-                        if (int.TryParse(czasWykonania, out czas) && czas >= 0)
-                        {
-                            poprawnyCzas = true;
-                         }
-                        else
-                        {
-                        Console.WriteLine("Wpisz poprawną liczbę minut (np. 30).");
-                        }
-                    }
+                if (wybranaAktywnosc != null)
+                {
+                bool poprawnyCzas = false;
+                while (!poprawnyCzas)
+                {
+                Console.WriteLine("Jak długo wykonywałeś zadanie? (w minutach):");
+                string? czasWykonania = Console.ReadLine();
+
+                if (int.TryParse(czasWykonania, out czas) && czas >= 0)
+                {
+                poprawnyCzas = true;
+                }
+                else
+                {
+                Console.WriteLine("Wpisz poprawną liczbę minut (np. 30).");
+                }
                 }
 
+                    int przyrost = statyGracza.DodajPunktyZaAktywnosc(wybranaAktywnosc.NazwaStatystyki, czas);
+                    Console.WriteLine($"[+] {wybranaAktywnosc.NazwaStatystyki} wzrosła o {przyrost} punktów!");
+                    dziennik.ZapiszAktywnosc(wybranaAktywnosc.Nazwa, czas);
+                }
                 
-
-                if (x == '1')
-                {
-                    int przyrost = czas / 10;
-                    statyGracza.Sprawność += przyrost;
-                    Console.WriteLine($"[+] Sprawność wzrosła o {przyrost} punktów!");
-                    dziennik.ZapiszAktywnosc("Trening siłowy", czas);
-
-                }
-                else if (x == '2')
-                {
-                    int przyrost = czas / 10;
-                    statyGracza.Inteligencja += przyrost;
-                    Console.WriteLine($"[+] Inteligencja wzrosła o {przyrost} punktów!");
-                    dziennik.ZapiszAktywnosc("Nauka Języków", czas);
-                }
-                else if (x == '3')
-                {
-                    int przyrost = czas / 10;
-                    statyGracza.Wiedza += przyrost;
-                    Console.WriteLine($"[+] Wiedza wzrosła o {przyrost} punktów!");
-                    dziennik.ZapiszAktywnosc("Programowanie", czas);
-                }
-                else if (x == '4')
-                {
-                    int przyrost = czas / 10;
-                    statyGracza.Dyscyplina += przyrost;
-                    Console.WriteLine($"[+] Dyscyplina wzrosła o {przyrost} punktów!");
-                    dziennik.ZapiszAktywnosc("Porządki", czas);
-                }
                 else if (x == 'S' || x == 's')
                 {
                     statyGracza.WyswietlStatystyki();
@@ -135,7 +113,7 @@ namespace LifeRPG
                     }
                
             
-                else if (x == '5')
+                else if (x == 'l' || x == 'L')
                 {
                    Lochy.Wejdz(statyGracza);
                    MenedzerZapisu.Zapisz(statyGracza);
@@ -148,7 +126,13 @@ namespace LifeRPG
                     Console.WriteLine("\nNaciśnij dowolny klawisz, aby wrócić do menu...");
                     Console.ReadKey();
                 }
-            
+                else
+                {
+                    Console.WriteLine("\nDziękujemy za grę! Do zobaczenia!");
+                    dziala = false;
+                    break;
+                
+                }
 
             statyGracza.Poziom = ((statyGracza.Sprawność + statyGracza.Dyscyplina+ statyGracza.Inteligencja + statyGracza.Wiedza)/100)+1;
 

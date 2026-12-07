@@ -1,1 +1,5 @@
 12/4/2026 7:41:00 PM: Programowanie - Czas trwania: 100 minut
+12/7/2026 8:44:00 AM: Porządki - Czas trwania: 34 minut
+12/7/2026 8:57:08 AM: Bieganie - Czas trwania: 45 minut
+12/7/2026 8:57:26 AM: Bieganie - Czas trwania: 60 minut
+12/7/2026 9:00:43 AM: Bieganie - Czas trwania: 80 minut

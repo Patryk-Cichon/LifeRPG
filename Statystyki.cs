@@ -1,3 +1,5 @@
+using System;
+
 namespace LifeRPG
 {
     public class Statystyki
@@ -55,6 +57,35 @@ namespace LifeRPG
     int puste = 10 - pelne;
     return $"[{new string('█', pelne)}{new string('░', puste)}] {aktualne}/{cel}";
     }
+    
+    public int DodajPunktyZaAktywnosc(string nazwaStatystyki, int czasMinuty)
+    {
+    if (czasMinuty <= 0)
+    {
+        return 0;
     }
 
-}
+    int przyrost = czasMinuty / 10;
+
+    switch (nazwaStatystyki)
+    {
+        case "Sprawność":
+            Sprawność += przyrost;
+            break;
+        case "Inteligencja":
+            Inteligencja += przyrost;
+            break;
+        case "Wiedza":
+            Wiedza += przyrost;
+            break;
+        case "Dyscyplina":
+            Dyscyplina += przyrost;
+            break;
+    }
+
+    return przyrost;
+    }
+    }
+    }
+
+
