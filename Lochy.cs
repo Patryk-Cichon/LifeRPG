@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 
 namespace LifeRPG
 
@@ -7,100 +8,76 @@ namespace LifeRPG
     {
         public static void Wejdz(Statystyki staty)
         {
-        Boss aktualnyBoss;
-        int docelowyPostep;
-
-        if (staty.PokonaniBossowie == 0)
+            List<Boss> bossowie = new List<Boss>
+            {
+                new Boss("Strażnik Bramy", 80, 12, 2),
+                new Boss("Klucznik za Bramą", 120, 16, 4),
+                new Boss("Cień w tunelu", 300, 20, 4),
+                new Boss("Strażnik Skarbca", 500, 25, 6),
+                new Boss("Władca Lochu", 800, 30, 8),
+                new Boss("Ostateczny Władca", 1200, 40, 10)
+            };
+        if (staty.PokonaniBossowie >= bossowie.Count)
         {
-            aktualnyBoss = new Boss("Strażnik Bramy", 80, 12, 2);
-            docelowyPostep = 1;
-            Console.WriteLine("Stoisz przed Bramą. Przed nią stoi wielki człowiek. Bez chwili namysłu atakujesz go.");
-        }
-        else if (staty.PokonaniBossowie == 1)
-        {
-            aktualnyBoss = new Boss("Klucznik za Bramą", 120, 16, 4);
-            docelowyPostep = 2;
-        }
-        else if (staty.PokonaniBossowie == 2)
-        {
-            aktualnyBoss = new Boss("Cień w tunelu",300,20,4);
-            docelowyPostep = 3;
-
-        }
-        else if (staty.PokonaniBossowie == 3)
-        {
-            aktualnyBoss = new Boss("Strażnik Skarbca", 500, 25, 6);
-            docelowyPostep = 4;
-        }
-        else if (staty.PokonaniBossowie == 4)
-        {
-            aktualnyBoss = new Boss("Władca Lochu", 800, 30, 8);
-            docelowyPostep = 5;
-        }
-        else if (staty.PokonaniBossowie == 5)
-        {
-            aktualnyBoss = new Boss("Ostateczny Władca", 1200, 40, 10);
-            docelowyPostep = 6;
-        }
-        else
-        {
-            Console.WriteLine("\nWszyscy bossowie w tym lochu są już pokonani!");
-            Console.WriteLine("\nNaciśnij dowolny klawisz, aby kontynuować...");
-            Console.ReadKey();
-            Console.Clear();
+            Console.WriteLine("Gratulacje! Pokonałeś wszystkich bossów w lochach!");
             return;
         }
 
-        int mojeHP = staty.MaxHP;
-        Console.WriteLine($"Wchodzisz do lochu Przeciwnik: {aktualnyBoss.Nazwa} (HP: {aktualnyBoss.MaxHP}, Atak: {aktualnyBoss.Atak}, Pancerz: {aktualnyBoss.Pancerz})");
-        Console.WriteLine("\nNaciśnij dowolny klawisz, aby kontynuować...");
+        Boss aktualnyBoss = bossowie[staty.PokonaniBossowie];
+        Console.WriteLine($"Wchodzisz do lochu Przeciwnik: {aktualnyBoss.Nazwa} (HP: {aktualnyBoss.HP}, Atak: {aktualnyBoss.Atak}, Pancerz: {aktualnyBoss.Pancerz})");
+        Console.WriteLine("\nNaciśnij dowolny klawisz, aby rozpocząć walkę...");
         Console.ReadKey();
-    
-
-        while (mojeHP > 0 && aktualnyBoss.HP>0)
-            {
-                int obrazenia = Math.Max(1, staty.AtakBazowy-aktualnyBoss.Pancerz);
-
-                if (Random.Shared.Next(100) < staty.SzansaNaKryt)
-                {
-                    obrazenia=(int)Math.Round(obrazenia*1.5);
-                    Console.WriteLine($"Krytyk! Zadajesz {obrazenia} obrażeń.");
-                }
-                else
-                {
-                    Console.WriteLine($"Zadajesz {obrazenia} obrażeń.");
-                }
-                aktualnyBoss.HP -= obrazenia;
-                if (aktualnyBoss.HP <= 0) break;
-
-                if (Random.Shared.Next(100) < staty.SzansaNaUnik)
-                {
-                    Console.WriteLine("Unik! Omijasz cios Strażnika Bramy.");
-                }
-                else
-                {
-                    int ciosBossa = Math.Max(1, aktualnyBoss.Atak-staty.Obrona);
-                    mojeHP-= ciosBossa;
-                    Console.WriteLine($"{aktualnyBoss.Nazwa} zadaje ci {ciosBossa}. Twoje HP: {mojeHP}/{staty.MaxHP}");
-                }
-            }
-        if (mojeHP > 0)
+        bool wygrana = WalczZBossem(staty, aktualnyBoss);
+        if (wygrana)
         {
-        staty.PokonaniBossowie = Math.Max(staty.PokonaniBossowie, docelowyPostep);
-        Console.ForegroundColor = ConsoleColor.Green;
-        Console.WriteLine($"\nZWYCIĘSTWO! Pokonałeś {aktualnyBoss.Nazwa}!");
-        Console.ResetColor();
-        staty.PokonaniBossowie = Math.Max(staty.PokonaniBossowie, docelowyPostep);
+            staty.PokonaniBossowie++;
+            Console.WriteLine($"Pokonałeś bossa {aktualnyBoss.Nazwa}! Liczba pokonanych bossów: {staty.PokonaniBossowie}");
         }
         else
         {
-        Console.ForegroundColor = ConsoleColor.Red;
-        Console.WriteLine($"\nPORAŻKA! {aktualnyBoss.Nazwa} Cię pokonał. Podbij statystyki i wróć!");
-        Console.ResetColor();
-    }
-        Console.ReadKey();
-        Console.Clear();
+            Console.WriteLine($"Nie udało Ci się pokonać bossa {aktualnyBoss.Nazwa}. Spróbuj ponownie!");
+        }
         }
 
+        private static bool WalczZBossem(Statystyki staty, Boss boss)
+        {
+            int mojeHP=staty.MaxHP;
+            while (mojeHP > 0 && boss.HP > 0)
+            {
+                // Gracz atakuje
+                int obrazeniaGracza = Math.Max(1, staty.AtakBazowy - boss.Pancerz);
+                if (Random.Shared.Next(100) < staty.SzansaNaKryt)
+                {
+                    obrazeniaGracza *= 2; // Podwójne obrażenia przy krytyku
+                    Console.WriteLine("Krytyczny cios!");
+                }
+                boss.HP -= obrazeniaGracza;
+                Console.WriteLine($"Zadajesz {obrazeniaGracza} obrażeń bossowi. Jego pozostałe HP: {Math.Max(boss.HP, 0)}");
+
+                if (boss.HP<= 0)
+                {
+                    Console.WriteLine($"Pokonałeś bossa {boss.Nazwa}!");
+                    return true;
+                }
+
+                // Boss atakuje
+                int obrazeniaBossa = Math.Max(boss.Atak - staty.Obrona, 0);
+                if (Random.Shared.Next(100) < staty.SzansaNaUnik)
+                {
+                    obrazeniaBossa = 0; // Uniknięcie ataku
+                    Console.WriteLine("Uniknąłeś ataku bossa!");
+                }
+                mojeHP -= obrazeniaBossa;
+                Console.WriteLine($"Boss zadaje Ci {obrazeniaBossa} obrażeń. Twoje pozostałe HP: {Math.Max(mojeHP, 0)}");
+
+                if (mojeHP <= 0)
+                {
+                    Console.WriteLine("Zostałeś pokonany przez bossa...");
+                    return false;
+                }
+            
+            }
+            return mojeHP > 0;
+        }
     }
 }
