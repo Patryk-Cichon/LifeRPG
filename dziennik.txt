@@ -3,3 +3,6 @@
 12/7/2026 8:57:08 AM: Bieganie - Czas trwania: 45 minut
 12/7/2026 8:57:26 AM: Bieganie - Czas trwania: 60 minut
 12/7/2026 9:00:43 AM: Bieganie - Czas trwania: 80 minut
+12/8/2026 7:29:41 PM: Bieganie - Czas trwania: 50 minut
+12/8/2026 7:29:50 PM: Programowanie C# - Czas trwania: 60 minut
+12/8/2026 7:30:21 PM: Bieganie - Czas trwania: 70 minut
