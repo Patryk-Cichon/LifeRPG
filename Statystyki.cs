@@ -17,6 +17,7 @@ namespace LifeRPG
         public int PokonaniBossowie { get; set; } = 0;
         
         public int Poziom {get; set;} = 1;
+        public int Zloto {get; set;} = 0;
 
 
         public void WyswietlStatystyki()
@@ -44,6 +45,9 @@ namespace LifeRPG
         Console.WriteLine($"  [DYS] Dyscyplina:   {Dyscyplina}  Godziny:{Dyscyplina/6} Minuty:{(Dyscyplina%6)*10}");
         Console.ForegroundColor = ConsoleColor.Cyan;
         Console.WriteLine($"    Pokonani bossowie w lochu: {PokonaniBossowie}");
+        Console.ForegroundColor = ConsoleColor.White;
+        Console.WriteLine($"    Złoto: {Zloto} zł");
+        Console.ResetColor();
         Console.WriteLine("╚═══════════════════════════════════════════════╝");
         Console.ResetColor();
         }

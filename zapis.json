@@ -1,13 +1,14 @@
 {
-  "Sprawno\u015B\u0107": 13,
+  "Sprawno\u015B\u0107": 1,
   "Inteligencja": 1,
-  "Wiedza": 7,
+  "Wiedza": 1,
   "Dyscyplina": 1,
   "MaxHP": 66,
   "Obrona": 0,
-  "AtakBazowy": 34,
+  "AtakBazowy": 7,
   "SzansaNaKryt": 1,
-  "SzansaNaUnik": 7,
+  "SzansaNaUnik": 1,
   "PokonaniBossowie": 0,
-  "Poziom": 1
+  "Poziom": 1,
+  "Zloto": 0
 }

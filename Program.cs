@@ -47,6 +47,7 @@ namespace LifeRPG
                 Console.WriteLine("D - Wyświetl dziennik aktywności");
                 Console.WriteLine("Inny klawisz - Wyjście z gry");
                 Console.WriteLine("U - usuń postać i zapis");
+                Console.WriteLine("B - Sklep");
                 Console.Write("\nTwój wybór: ");
                 int czas=0;
                 char x = Console.ReadKey().KeyChar;
@@ -98,13 +99,17 @@ namespace LifeRPG
 
                     if (usuniecie == 'T' || usuniecie == 't')
                     {
-                        if (File.Exists("save.txt"))
+                        if (File.Exists("zapis.json"))
                         {
-                        File.Delete("save.txt");
+                        File.Delete("zapis.json");
                         }
 
                         statyGracza = new Statystyki();
+                        MenedzerZapisu.Zapisz(statyGracza);
+
+                        Console.ForegroundColor = ConsoleColor.Yellow;
                         Console.WriteLine("Usunięto postać i zresetowano statystyki.");
+                        Console.ResetColor();
                         }
                         else
                         {
@@ -125,6 +130,11 @@ namespace LifeRPG
                     dziennik.WyswietlDziennik();
                     Console.WriteLine("\nNaciśnij dowolny klawisz, aby wrócić do menu...");
                     Console.ReadKey();
+                }
+                else if (x == 'b' || x == 'B')
+                {
+                    Sklep.OtworzSklep(statyGracza);
+                    MenedzerZapisu.Zapisz(statyGracza);
                 }
                 else
                 {
