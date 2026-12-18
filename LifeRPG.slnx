@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="LifeRPG.Core/LifeRPG.Core.csproj" />
+  <Project Path="LifeRPG.csproj" />
+  <Project Path="LifeRPG.Wpf/LifeRPG.Wpf.csproj" />
+</Solution>
