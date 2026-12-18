@@ -42,10 +42,26 @@ public partial class MainWindow : Window
         LstWalka.Items.Add("Zresetowano postać.");
         OdswiezWidok();
     }
+    private void OdswiezBossa()
+    {
+        var boss = Lochy.PobierzAktualnegoBossa(_statystyki);
+        TxtBoss.Text = boss is null
+            ? "Wszyscy bossowie pokonani!"
+            : $"{boss.Nazwa} (HP: {boss.HP}, Atak: {boss.Atak}, Pancerz: {boss.Pancerz})";
+    }
 
     private void BtnWalcz_Click(object sender, RoutedEventArgs e)
     {
-        LstWalka.Items.Add("Walka zostanie podpięta po przeniesieniu Lochy.cs do Core.");
+        var wynik = Lochy.WalczZAktualnymBossem(_statystyki);
+        TxtBoss.Text = wynik.Podsumowanie;
+
+        if (wynik.Wygrana)
+        {
+            MenedzerZapisu.Zapisz(_statystyki); // dopasuj do swojej nazwy metody zapisu
+        }
+
+        OdswiezWidok();
+        OdswiezBossa();
     }
 
     private void BtnKup_Click(object sender, RoutedEventArgs e)
