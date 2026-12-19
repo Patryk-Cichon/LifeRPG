@@ -10,8 +10,10 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
+        AktywnosciPlusyList.ItemsSource = Aktywnosc.Domyslne;
         _statystyki = MenedzerZapisu.Wczytaj() ?? new Statystyki();
         OdswiezWidok();
+
     }
 
     private void OdswiezWidok()
@@ -42,6 +44,21 @@ public partial class MainWindow : Window
         LstWalka.Items.Add("Zresetowano postać.");
         OdswiezWidok();
     }
+    private void DodajMinutyZPrzycisku(object sender, int minuty)
+    {
+        if (sender is not FrameworkElement { Tag: Aktywnosc aktywnosc })
+            return;
+
+        int przyrost = _statystyki.DodajPunktyZaAktywnosc(aktywnosc.NazwaStatystyki, minuty);
+        MenedzerZapisu.Zapisz(_statystyki);
+        OdswiezWidok();
+
+        TxtAktywnoscKomunikat.Text = $"+{minuty} min ({aktywnosc.Nazwa}) -> {aktywnosc.NazwaStatystyki} +{przyrost}";
+    }
+
+    private void Plus10_Click(object sender, RoutedEventArgs e) => DodajMinutyZPrzycisku(sender, 10);
+    private void Plus30_Click(object sender, RoutedEventArgs e) => DodajMinutyZPrzycisku(sender, 30);
+    private void Plus60_Click(object sender, RoutedEventArgs e) => DodajMinutyZPrzycisku(sender, 60);
     private void OdswiezBossa()
     {
         var boss = Lochy.PobierzAktualnegoBossa(_statystyki);

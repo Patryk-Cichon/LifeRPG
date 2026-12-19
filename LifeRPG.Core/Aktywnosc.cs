@@ -12,5 +12,13 @@ namespace LifeRPG
             Nazwa = nazwa;
             NazwaStatystyki = nazwaStatystyki;
         }
+        public static IReadOnlyList<Aktywnosc> Domyslne { get; } = new List<Aktywnosc>
+        {
+            new('1', "Trening siłowy", "Sprawność"),
+            new('2', "Nauka języka", "Inteligencja"),
+            new('3', "Programowanie C#", "Wiedza"),
+            new('4', "Porządki / Dyscyplina", "Dyscyplina"),
+            new('5', "Bieganie", "Sprawność")
+        };
     }
 }

@@ -8,3 +8,4 @@
 12/8/2026 7:30:21 PM: Bieganie - Czas trwania: 70 minut
 12/16/2026 7:37:02 AM: Trening siłowy - Czas trwania: 100 minut
 18.12.2026 12:27:08: Trening siłowy - Czas trwania: 20 minut
+18.12.2026 12:39:33: Nauka języka - Czas trwania: 70 minut

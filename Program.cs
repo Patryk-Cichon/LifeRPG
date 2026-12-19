@@ -120,7 +120,7 @@ namespace LifeRPG
             
                 else if (x == 'l' || x == 'L')
                 {
-                   Lochy.Wejdz(statyGracza);
+                   //Lochy.Wejdz(statyGracza);
                    MenedzerZapisu.Zapisz(statyGracza);
 
                 }
@@ -133,7 +133,7 @@ namespace LifeRPG
                 }
                 else if (x == 'b' || x == 'B')
                 {
-                    Sklep.OtworzSklep(statyGracza);
+                    //Sklep.OtworzSklep(statyGracza);
                     MenedzerZapisu.Zapisz(statyGracza);
                 }
                 else
