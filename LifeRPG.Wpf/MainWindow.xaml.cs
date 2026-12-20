@@ -12,8 +12,8 @@ public partial class MainWindow : Window
         InitializeComponent();
         AktywnosciPlusyList.ItemsSource = Aktywnosc.Domyslne;
         _statystyki = MenedzerZapisu.Wczytaj() ?? new Statystyki();
-        OdswiezWidok();
         LstNagrody.ItemsSource = Sklep.DomyslneNagrody;
+        OdswiezWidok();
 
     }
 
@@ -27,7 +27,7 @@ public partial class MainWindow : Window
             $"Wiedza: {_statystyki.Wiedza}\n" +
             $"Dyscyplina: {_statystyki.Dyscyplina}";
 
-        LstNagrody.ItemsSource = null;
+    
     }
 
     private void BtnZapisz_Click(object sender, RoutedEventArgs e)
