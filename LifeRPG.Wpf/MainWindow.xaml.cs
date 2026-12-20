@@ -13,6 +13,7 @@ public partial class MainWindow : Window
         AktywnosciPlusyList.ItemsSource = Aktywnosc.Domyslne;
         _statystyki = MenedzerZapisu.Wczytaj() ?? new Statystyki();
         OdswiezWidok();
+        LstNagrody.ItemsSource = Sklep.DomyslneNagrody;
 
     }
 
@@ -26,7 +27,6 @@ public partial class MainWindow : Window
             $"Wiedza: {_statystyki.Wiedza}\n" +
             $"Dyscyplina: {_statystyki.Dyscyplina}";
 
-        TxtBoss.Text = "Lochy wkrótce (przenieś Lochy.cs do Core)";
         LstNagrody.ItemsSource = null;
     }
 
@@ -66,23 +66,42 @@ public partial class MainWindow : Window
             ? "Wszyscy bossowie pokonani!"
             : $"{boss.Nazwa} (HP: {boss.HP}, Atak: {boss.Atak}, Pancerz: {boss.Pancerz})";
     }
+    private void BtnKup_Click(object sender, RoutedEventArgs e)
+    {
+        if (LstNagrody.SelectedItem is not NagrodaSklepu wybrana)
+        {
+            MessageBox.Show("Najpierw wybierz nagrodę z listy.", "Sklep IRL");
+            return;
+        }
 
+        var wynik = Sklep.KupNagrode(_statystyki, wybrana);
+        MessageBox.Show(wynik.Komunikat, "Sklep IRL");
+
+        if (wynik.Sukces)
+        {
+            MenedzerZapisu.Zapisz(_statystyki);
+            OdswiezWidok();
+        }
+    }
     private void BtnWalcz_Click(object sender, RoutedEventArgs e)
     {
         var wynik = Lochy.WalczZAktualnymBossem(_statystyki);
-        TxtBoss.Text = wynik.Podsumowanie;
+
+        LstWalka.Items.Clear();
+        foreach (var wpis in wynik.DziennikWalki)
+        {
+            LstWalka.Items.Add(wpis);
+        }
+
+        LstWalka.Items.Add("");
+        LstWalka.Items.Add(wynik.Podsumowanie);
 
         if (wynik.Wygrana)
         {
-            MenedzerZapisu.Zapisz(_statystyki); // dopasuj do swojej nazwy metody zapisu
+            MenedzerZapisu.Zapisz(_statystyki);
         }
 
         OdswiezWidok();
         OdswiezBossa();
-    }
-
-    private void BtnKup_Click(object sender, RoutedEventArgs e)
-    {
-        MessageBox.Show("Sklep zostanie podpięty po przeniesieniu Sklep.cs do Core.");
     }
 }

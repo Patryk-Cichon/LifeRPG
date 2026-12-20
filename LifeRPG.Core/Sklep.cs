@@ -3,7 +3,10 @@ using System.Collections.Generic;
 
 namespace LifeRPG
 {
-    public record NagrodaSklepu(int Id, string Nazwa, int Koszt);
+    public record NagrodaSklepu(int Id, string Nazwa, int Koszt)
+    {
+        public string Opis => $"{Nazwa} ({Koszt} zł)";
+    }
 
     public record WynikZakupu(bool Sukces, string Komunikat, int BrakujaceZloto = 0);
 

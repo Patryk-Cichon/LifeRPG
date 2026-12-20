@@ -19,19 +19,6 @@
         </Border>
 
         <TabControl Grid.Column="1" Grid.ColumnSpan="2">
-            <TabItem Header="Lochy">
-                <Grid Margin="12">
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="*"/>
-                    </Grid.RowDefinitions>
-                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
-                        <TextBlock x:Name="TxtBoss" VerticalAlignment="Center" FontWeight="SemiBold" Margin="0,0,12,0"/>
-                        <Button x:Name="BtnWalcz" Content="Walcz z bossem" Click="BtnWalcz_Click" Padding="10,4"/>
-                    </StackPanel>
-                    <ListBox x:Name="LstWalka" Grid.Row="1"/>
-                </Grid>
-            </TabItem>
             <TabItem Header="Aktywności">
                 <StackPanel Margin="12">
                     <TextBlock Text="Szybkie logowanie (kliknij plusik):" FontWeight="SemiBold" Margin="0,0,0,10"/>
@@ -66,8 +53,21 @@
                         <RowDefinition Height="*"/>
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
-                    <ListBox x:Name="LstNagrody" DisplayMemberPath="Nazwa" Margin="0,0,0,10"/>
+                    <ListBox x:Name="LstNagrody" DisplayMemberPath="Opis" Margin="0,0,0,10"/>
                     <Button x:Name="BtnKup" Grid.Row="1" Content="Kup wybraną nagrodę" Click="BtnKup_Click" Padding="10,6" HorizontalAlignment="Left"/>
+                </Grid>
+            </TabItem>
+            <TabItem Header="Lochy">
+                <Grid Margin="12">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                        <TextBlock x:Name="TxtBoss" VerticalAlignment="Center" FontWeight="SemiBold" Margin="0,0,12,0"/>
+                        <Button x:Name="BtnWalcz" Content="Walcz z bossem" Click="BtnWalcz_Click" Padding="10,4"/>
+                    </StackPanel>
+                    <ListBox x:Name="LstWalka" Grid.Row="1"/>
                 </Grid>
             </TabItem>
         </TabControl>
