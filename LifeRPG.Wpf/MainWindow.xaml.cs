@@ -26,8 +26,9 @@ public partial class MainWindow : Window
             $"Inteligencja: {_statystyki.Inteligencja}\n" +
             $"Wiedza: {_statystyki.Wiedza}\n" +
             $"Dyscyplina: {_statystyki.Dyscyplina}";
+        OdswiezObrazekBossa();
 
-    
+
     }
 
     private void BtnZapisz_Click(object sender, RoutedEventArgs e)
@@ -103,5 +104,19 @@ public partial class MainWindow : Window
 
         OdswiezWidok();
         OdswiezBossa();
+    }
+    private void OdswiezObrazekBossa()
+    {
+        int numerBossa = Math.Clamp(_statystyki.PokonaniBossowie + 1, 1, 6);
+        string sciezka = $"pack://application:,,,/LifeRPG.Wpf;component/Assets/AssetsBoss/Boss_{numerBossa}.png";
+
+        try
+        {
+            ImgBoss.Source = new System.Windows.Media.Imaging.BitmapImage(new Uri(sciezka));
+        }
+        catch
+        {
+            ImgBoss.Source = null;
+        }
     }
 }

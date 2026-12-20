@@ -1,6 +1,12 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
+    <None Remove="Assets\AssetsBoss\Boss_1.png" />
+    <None Remove="Assets\AssetsBoss\Boss_2.png" />
+    <None Remove="Assets\AssetsBoss\Boss_3.png" />
+    <None Remove="Assets\AssetsBoss\Boss_4.png" />
+    <None Remove="Assets\AssetsBoss\Boss_5.png" />
+    <None Remove="Assets\AssetsBoss\Boss_6.png" />
     <None Remove="Assets\tlo.png" />
   </ItemGroup>
 
@@ -9,6 +15,24 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Resource Include="Assets\AssetsBoss\Boss_1.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\AssetsBoss\Boss_2.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\AssetsBoss\Boss_3.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\AssetsBoss\Boss_4.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\AssetsBoss\Boss_5.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\AssetsBoss\Boss_6.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
     <Resource Include="Assets\tlo.png" />
   </ItemGroup>
 
