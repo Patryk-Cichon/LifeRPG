@@ -1,7 +1,15 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
+    <None Remove="Assets\tlo.png" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\LifeRPG.Core\LifeRPG.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\tlo.png" />
   </ItemGroup>
 
   <PropertyGroup>
