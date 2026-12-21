@@ -3,9 +3,13 @@ using LifeRPG;
 
 namespace LifeRPG.Wpf;
 
+
+
 public partial class MainWindow : Window
 {
     private Statystyki _statystyki;
+    private bool _oczekujeNaKolejnegoBossa;
+    private WynikWalki? _ostatniWynikWalki;
 
     public MainWindow()
     {
@@ -19,6 +23,56 @@ public partial class MainWindow : Window
 
     private void OdswiezWidok()
     {
+        OdswiezStatystyki();
+        var aktualnyBoss = Lochy.PobierzAktualnegoBossa(_statystyki);
+        OdswiezPanelBossa(aktualnyBoss, aktualnyBoss == null);
+        OdswiezHpGracza();
+    }
+    private void OdswiezPanelBossa(Boss? boss, bool wszyscyPokonani)
+    {
+        if (boss == null)
+        {
+            TxtBoss.Text = wszyscyPokonani ? "Wszyscy bossowie pokonani!" : "Brak bossa";
+            ImgBoss.Source = null;
+            PbBossHp.Maximum = 100;
+            PbBossHp.Value = 0;
+            TxtBossHp.Text = wszyscyPokonani ? "0 / 0" : "—";
+            return;
+        }
+
+        TxtBoss.Text = $"{boss.Nazwa} (HP: {boss.MaxHP}, Atak: {boss.Atak}, Pancerz: {boss.Pancerz})";
+
+        int indeks = -1;
+        for (int i = 0; i < Lochy.DomyslniBossowie.Count; i++)
+        {
+            if (Lochy.DomyslniBossowie[i].Nazwa == boss.Nazwa)
+            {
+                indeks = i;
+                break;
+            }
+        }
+
+        int numerBossa = indeks >= 0
+            ? Math.Clamp(indeks + 1, 1, 6)
+            : Math.Clamp(_statystyki.PokonaniBossowie + 1, 1, 6);
+
+        string sciezka = $"pack://application:,,,/LifeRPG.Wpf;component/Assets/AssetsBoss/Boss_{numerBossa}.png";
+        try
+        {
+            ImgBoss.Source = new System.Windows.Media.Imaging.BitmapImage(new Uri(sciezka));
+        }
+        catch
+        {
+            ImgBoss.Source = null;
+        }
+
+        int hp = Math.Clamp(boss.HP, 0, boss.MaxHP);
+        PbBossHp.Maximum = boss.MaxHP;
+        PbBossHp.Value = hp;
+        TxtBossHp.Text = $"{hp} / {boss.MaxHP}";
+    }
+    private void OdswiezStatystyki()
+    {
         TxtStatystyki.Text =
             $"Poziom: {_statystyki.Poziom}\n" +
             $"Złoto: {_statystyki.Zloto}\n" +
@@ -26,9 +80,6 @@ public partial class MainWindow : Window
             $"Inteligencja: {_statystyki.Inteligencja}\n" +
             $"Wiedza: {_statystyki.Wiedza}\n" +
             $"Dyscyplina: {_statystyki.Dyscyplina}";
-        OdswiezObrazekBossa();
-
-
     }
 
     private void BtnZapisz_Click(object sender, RoutedEventArgs e)
@@ -86,7 +137,18 @@ public partial class MainWindow : Window
     }
     private void BtnWalcz_Click(object sender, RoutedEventArgs e)
     {
+        if (_oczekujeNaKolejnegoBossa)
+        {
+            _oczekujeNaKolejnegoBossa = false;
+            _ostatniWynikWalki = null;
+            BtnWalcz.Content = "Walcz z bossem";
+            LstWalka.Items.Clear();
+            OdswiezWidok();
+            return;
+        }
+
         var wynik = Lochy.WalczZAktualnymBossem(_statystyki);
+        _ostatniWynikWalki = wynik;
 
         LstWalka.Items.Clear();
         foreach (var wpis in wynik.DziennikWalki)
@@ -100,10 +162,29 @@ public partial class MainWindow : Window
         if (wynik.Wygrana)
         {
             MenedzerZapisu.Zapisz(_statystyki);
+            int? hpPoWalce = PobierzOstatnieHpGracza(wynik.DziennikWalki);
+            OdswiezHpGracza(hpPoWalce);
         }
 
-        OdswiezWidok();
-        OdswiezBossa();
+        OdswiezStatystyki();
+        OdswiezPanelBossa(wynik.Boss, wynik.WszyscyPokonani);
+
+        if (wynik.Wygrana && !wynik.WszyscyPokonani)
+        {
+            _oczekujeNaKolejnegoBossa = true;
+            BtnWalcz.Content = "Następny boss";
+        }
+        else if (wynik.WszyscyPokonani)
+        {
+            _oczekujeNaKolejnegoBossa = false;
+            BtnWalcz.Content = "Wszyscy pokonani";
+            BtnWalcz.IsEnabled = false;
+        }
+        else
+        {
+            _oczekujeNaKolejnegoBossa = false;
+            BtnWalcz.Content = "Walcz z bossem";
+        }
     }
     private void OdswiezObrazekBossa()
     {
@@ -118,5 +199,45 @@ public partial class MainWindow : Window
         {
             ImgBoss.Source = null;
         }
+
+    }
+    private void OdswiezBossa(Boss? boss)
+    {
+        if (boss == null || boss.MaxHP <= 0)
+        {
+            PbBossHp.Maximum = 100;
+            PbBossHp.Value = 0;
+            TxtBossHp.Text = "Pokonani";
+            return;
+        }
+
+        int hp = Math.Clamp(boss.HP, 0, boss.MaxHP);
+        PbBossHp.Maximum = boss.MaxHP;
+        PbBossHp.Value = hp;
+        TxtBossHp.Text = $"{hp} / {boss.MaxHP}";
+    }
+    private void OdswiezHpGracza(int? aktualneHp = null)
+    {
+        int maxHp = Math.Max(1, _statystyki.MaxHP);
+        int hp = Math.Clamp(aktualneHp ?? maxHp, 0, maxHp);
+
+        PbGraczHp.Maximum = maxHp;
+        PbGraczHp.Value = hp;
+        TxtGraczHp.Text = $"{hp} / {maxHp}";
+    }
+    private static int? PobierzOstatnieHpGracza(IReadOnlyList<string> dziennik)
+    {
+        for (int i = dziennik.Count - 1; i >= 0; i--)
+        {
+            const string marker = "Twoje HP: ";
+            int idx = dziennik[i].IndexOf(marker, StringComparison.Ordinal);
+            if (idx >= 0)
+            {
+                string liczba = dziennik[i][(idx + marker.Length)..].TrimEnd('.');
+                if (int.TryParse(liczba, out int hp))
+                    return hp;
+            }
+        }
+        return null;
     }
 }

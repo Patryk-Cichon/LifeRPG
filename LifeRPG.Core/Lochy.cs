@@ -102,4 +102,5 @@ namespace LifeRPG
             return new WynikWalki(false, false, boss, dziennik, $"Nie udało Ci się pokonać bossa {boss.Nazwa}. Spróbuj ponownie!");
         }
     }
+
 }
