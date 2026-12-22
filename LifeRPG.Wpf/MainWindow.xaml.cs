@@ -162,11 +162,11 @@ public partial class MainWindow : Window
         if (wynik.Wygrana)
         {
             MenedzerZapisu.Zapisz(_statystyki);
-            int? hpPoWalce = PobierzOstatnieHpGracza(wynik.DziennikWalki);
-            OdswiezHpGracza(hpPoWalce);
-        }
 
+        }
         OdswiezStatystyki();
+        int? hpPoWalce = PobierzOstatnieHpGracza(wynik.DziennikWalki);
+        OdswiezHpGracza(hpPoWalce);
         OdswiezPanelBossa(wynik.Boss, wynik.WszyscyPokonani);
 
         if (wynik.Wygrana && !wynik.WszyscyPokonani)

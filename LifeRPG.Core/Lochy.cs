@@ -94,8 +94,9 @@ namespace LifeRPG
                 staty.PokonaniBossowie++;
                 int nagrodaZloto = 50;
                 staty.Zloto += nagrodaZloto;
-                string podsumowanie = $"Pokonałeś bossa {boss.Nazwa}! Pokonani bossowie: {staty.PokonaniBossowie}/{DomyslniBossowie.Count}.";
-                podsumowanie += $"WYGRAŁEŚ! Pokonałeś bossa ({boss.Nazwa}) i zdobywasz +{nagrodaZloto} zł!";
+                string podsumowanie =
+                    $"Pokonałeś bossa {boss.Nazwa}! Pokonani bossowie: {staty.PokonaniBossowie}/{DomyslniBossowie.Count}.\n" +
+                    $"WYGRAŁEŚ! Zdobywasz +{nagrodaZloto} zł!";
                 return new WynikWalki(true, staty.PokonaniBossowie >= DomyslniBossowie.Count, boss, dziennik, podsumowanie);
             }
 

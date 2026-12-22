@@ -37,7 +37,7 @@
             </StackPanel>
         </Border>
 
-        <TabControl Grid.Column="1" Grid.ColumnSpan="2" Background="Transparent">
+        <TabControl Grid.Column="1" Grid.ColumnSpan="2" Background="#88000000">
             <TabItem Header="Aktywności">
                 <StackPanel Margin="12">
                     <TextBlock Text="Szybkie logowanie (kliknij plusik):" Foreground="White" FontWeight="SemiBold" Margin="0,0,0,10"/>
@@ -67,13 +67,17 @@
                 </StackPanel>
             </TabItem>
             <TabItem Header="Sklep IRL">
-                <Grid Margin="12" Background="Transparent">
+                <Grid Margin="12" Background="#88000000">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="71*"/>
+                        <ColumnDefinition Width="338*"/>
+                    </Grid.ColumnDefinitions>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="*"/>
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
-                    <ListBox x:Name="LstNagrody" DisplayMemberPath="Opis" Foreground="White" Margin="0,0,0,10" Background="Transparent"/>
-                    <Button x:Name="BtnKup" Grid.Row="1" Content="Kup wybraną nagrodę" Click="BtnKup_Click" Padding="10,6" HorizontalAlignment="Left"/>
+                    <ListBox x:Name="LstNagrody" DisplayMemberPath="Opis" Foreground="White" Margin="0,0,0,10" Background="#88000000" Grid.ColumnSpan="2"/>
+                    <Button x:Name="BtnKup" Content="Kup wybraną nagrodę" Click="BtnKup_Click" Padding="10,6" HorizontalAlignment="Left" Margin="0,490,0,0" Grid.RowSpan="2"/>
                 </Grid>
             </TabItem>
             <TabItem Header="Lochy">
@@ -94,7 +98,7 @@
                             <Button x:Name="BtnWalcz" Content="Walcz z bossem" Click="BtnWalcz_Click" Padding="10,4"/>
                         </StackPanel>
 
-                        <ListBox x:Name="LstWalka" Foreground="Wheat" Grid.Row="1" Background="Transparent"/>
+                        <ListBox x:Name="LstWalka" Foreground="Wheat" Grid.Row="1" Background="#88000000"/>
                     </Grid>
 
                     <Border Grid.Column="1"
