@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 
+
 namespace LifeRPG
 {
     public record NagrodaSklepu(int Id, string Nazwa, int Koszt)

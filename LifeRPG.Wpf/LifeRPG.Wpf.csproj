@@ -7,6 +7,9 @@
     <None Remove="Assets\AssetsBoss\Boss_4.png" />
     <None Remove="Assets\AssetsBoss\Boss_5.png" />
     <None Remove="Assets\AssetsBoss\Boss_6.png" />
+    <None Remove="Assets\AssetsNagrody\Nagroda_1.jpg" />
+    <None Remove="Assets\AssetsNagrody\Nagroda_2.jpg" />
+    <None Remove="Assets\AssetsNagrody\Nagroda_3.jpg" />
     <None Remove="Assets\tlo.png" />
   </ItemGroup>
 
@@ -31,6 +34,15 @@
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Assets\AssetsBoss\Boss_6.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\AssetsNagrody\Nagroda_1.jpg">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\AssetsNagrody\Nagroda_2.jpg">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\AssetsNagrody\Nagroda_3.jpg">
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Assets\tlo.png" />

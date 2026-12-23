@@ -69,15 +69,29 @@
             <TabItem Header="Sklep IRL">
                 <Grid Margin="12" Background="#88000000">
                     <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="71*"/>
-                        <ColumnDefinition Width="338*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="260"/>
                     </Grid.ColumnDefinitions>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="*"/>
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
-                    <ListBox x:Name="LstNagrody" DisplayMemberPath="Opis" Foreground="White" Margin="0,0,0,10" Background="#88000000" Grid.ColumnSpan="2"/>
-                    <Button x:Name="BtnKup" Content="Kup wybraną nagrodę" Click="BtnKup_Click" Padding="10,6" HorizontalAlignment="Left" Margin="0,490,0,0" Grid.RowSpan="2"/>
+                    <ListBox x:Name="LstNagrody" Grid.Row="0" Grid.Column="0" DisplayMemberPath="Opis" SelectionChanged="LstNagrody_SelectionChanged" Foreground="White" Margin="0,0,12,10" Background="#88000000" />
+                    <Border Grid.Column="1"
+                            Grid.Row="0"
+                            Background="#88000000"
+                            BorderBrush="#55FFFFFF"
+                            BorderThickness="1"
+                            CornerRadius="6"
+                            Padding="10"
+                            Margin="0,0,0,10">
+                        <Image 
+                            x:Name="ImgNagroda"
+                            Stretch="Uniform"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"/>
+                    </Border>
+                    <Button x:Name="BtnKup" Grid.Row="1" Grid.Column="0" Content="Kup wybraną nagrodę" Click="BtnKup_Click" Padding="10,6" HorizontalAlignment="Left" Margin="0,0,0,0" />
                 </Grid>
             </TabItem>
             <TabItem Header="Lochy">

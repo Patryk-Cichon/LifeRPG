@@ -1,4 +1,7 @@
-﻿using System.Windows;
+﻿using System.Diagnostics;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Media.Imaging;
 using LifeRPG;
 
 namespace LifeRPG.Wpf;
@@ -238,6 +241,43 @@ public partial class MainWindow : Window
                     return hp;
             }
         }
+        return null;
+    }
+private void LstNagrody_SelectionChanged(object sender, SelectionChangedEventArgs e)
+{
+    int index = LstNagrody.SelectedIndex;
+    if (index < 0)
+    {
+        ImgNagroda.Source = null;
+        return;
+    }
+
+    ImgNagroda.Source = WczytajObrazNagrody(index);
+}
+    private static BitmapImage? WczytajObrazNagrody(int index)
+    {
+        int numer = index + 1;
+        string[] rozszerzenia = ["jpg", "jpeg", "png"];
+
+        foreach (string ext in rozszerzenia)
+        {
+            string uri = $"pack://application:,,,/Assets/AssetsNagrody/Nagroda_{numer}.{ext}";
+            try
+            {
+                var bmp = new BitmapImage();
+                bmp.BeginInit();
+                bmp.UriSource = new Uri(uri, UriKind.Absolute);
+                bmp.CacheOption = BitmapCacheOption.OnLoad;
+                bmp.EndInit();
+                bmp.Freeze();
+                return bmp;
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine($"[Nagroda] {uri} -> {ex.GetType().Name}: {ex.Message}");
+            }
+        }
+
         return null;
     }
 }
