@@ -66,7 +66,9 @@
                     <TextBlock x:Name="TxtAktywnoscKomunikat" TextWrapping="Wrap" Margin="0,6,0,0"/>
                 </StackPanel>
             </TabItem>
-            <TabItem Header="Sklep IRL">
+
+            <TabItem Header="Sklep IRL" PreviewKeyDown="SklepTab_PreviewKeyDown">
+
                 <Grid Margin="12" Background="#88000000">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*"/>
@@ -94,7 +96,7 @@
                     <Button x:Name="BtnKup" Grid.Row="1" Grid.Column="0" Content="Kup wybraną nagrodę" Click="BtnKup_Click" Padding="10,6" HorizontalAlignment="Left" Margin="0,0,0,0" />
                 </Grid>
             </TabItem>
-            <TabItem Header="Lochy">
+            <TabItem Header="Lochy" PreviewKeyDown="LochyTab_PreviewKeyDown">
                 <Grid Margin="12">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*"/>

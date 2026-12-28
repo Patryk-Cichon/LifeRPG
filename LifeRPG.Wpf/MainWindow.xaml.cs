@@ -1,6 +1,7 @@
 ﻿using System.Diagnostics;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
 using System.Windows.Media.Imaging;
 using LifeRPG;
 
@@ -279,5 +280,22 @@ private void LstNagrody_SelectionChanged(object sender, SelectionChangedEventArg
         }
 
         return null;
+    }
+    private void SklepTab_PreviewKeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.Key == Key.Enter && BtnKup.IsEnabled && LstNagrody.SelectedItem != null)
+        {
+            BtnKup_Click(BtnKup, new RoutedEventArgs());
+            e.Handled = true;
+        }
+    }
+
+    private void LochyTab_PreviewKeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.Key == Key.Enter && BtnWalcz.IsEnabled)
+        {
+            BtnWalcz_Click(BtnWalcz, new RoutedEventArgs());
+            e.Handled = true;
+        }
     }
 }
