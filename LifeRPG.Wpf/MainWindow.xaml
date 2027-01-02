@@ -1,7 +1,7 @@
 ﻿<Window x:Class="LifeRPG.Wpf.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="LifeRPG" Height="620" Width="1160">
+        Title="LifeRPG v1.0" Height="620" Width="1160">
     <Grid Margin="16">
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="280"/>

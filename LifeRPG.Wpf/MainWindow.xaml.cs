@@ -84,6 +84,7 @@ public partial class MainWindow : Window
             $"Inteligencja: {_statystyki.Inteligencja}\n" +
             $"Wiedza: {_statystyki.Wiedza}\n" +
             $"Dyscyplina: {_statystyki.Dyscyplina}";
+        Title = $"LifeRPG v1.0— Poziom {_statystyki.Poziom} | {_statystyki.Zloto} zł";
     }
 
     private void BtnZapisz_Click(object sender, RoutedEventArgs e)

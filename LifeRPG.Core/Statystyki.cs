@@ -15,8 +15,8 @@ namespace LifeRPG
         public int SzansaNaUnik=> Math.Min(35,Wiedza);
 
         public int PokonaniBossowie { get; set; } = 0;
-        
-        public int Poziom {get; set;} = 1;
+
+        public int Poziom => Math.Max(1, 1 + ((Sprawność + Inteligencja + Wiedza + Dyscyplina - 4) / 40));
         public int Zloto {get; set;} = 0;
 
 
